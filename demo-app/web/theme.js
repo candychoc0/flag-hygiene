@@ -7,3 +7,4 @@ export function applyTheme() {
   }
 }
 // Note: "legacy_banner" exists in Flagsmith but no code uses it any more.
+flagsmith.hasFeature("promo_banner");
