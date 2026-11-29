@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flag-hygiene"
+version = "0.1.0"
+description = "Find dead, missing and fully-rolled-out feature flags by comparing your code with self-hosted Flagsmith"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []  # standard library only: nothing to install, nothing to break
+
+[project.scripts]
+flag-hygiene = "flag_hygiene.cli:main"
+
+[tool.setuptools]
+packages = ["flag_hygiene"]

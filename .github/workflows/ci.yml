@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write   # needed to post the flag-hygiene comment
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover tests -v
+
+  # End-to-end: boot a real self-hosted Flagsmith inside the CI runner,
+  # seed it, and run this repository's own GitHub Action against demo-app/.
+  e2e-self-hosted:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start self-hosted Flagsmith
+        run: docker compose up -d
+      - name: Seed demo data
+        run: python3 scripts/bootstrap_demo.py --api-url http://localhost:8000
+      - name: Flag hygiene
+        uses: ./
+        with:
+          api-url: ${{ env.FLAGSMITH_API_URL }}
+          api-key: ${{ env.FLAGSMITH_API_KEY }}
+          project-id: ${{ env.FLAGSMITH_PROJECT_ID }}
+          path: demo-app
+          fail-on: never   # the demo app is broken on purpose

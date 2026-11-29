@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.demo.env
+flag-hygiene-report.md
+*.egg-info/
